@@ -21,12 +21,12 @@ if os.path.abspath(sys.executable) != os.path.abspath(_VENV_PY):
     if not os.path.exists(_VENV_PY):
         print("Creando entorno virtual...", flush=True)
         subprocess.run([sys.executable, "-m", "venv", _VENV], check=True)
-        print("Instalando dependencias...", flush=True)
-        subprocess.run(
-            [_VENV_PY, "-m", "pip", "install", "-r", _REQS, "-q"],
-            check=True,
-        )
-        print("Listo.", flush=True)
+    print("Comprobando e instalando dependencias...", flush=True)
+    subprocess.run(
+        [_VENV_PY, "-m", "pip", "install", "-r", _REQS, "-q"],
+        check=True,
+    )
+    print("Listo.", flush=True)
     os.execv(_VENV_PY, [_VENV_PY] + sys.argv)
 
 # ── A partir de aquí corremos dentro del venv ──────────────────────────────────
